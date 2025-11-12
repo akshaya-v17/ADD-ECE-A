@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherWise - Forecast Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="bg" class="min-h-screen flex flex-col items-center justify-center transition-all duration-500">
+
+  <div class="bg-white/90 shadow-2xl rounded-3xl p-8 w-[22rem] text-center backdrop-blur-md">
+    <h1 class="text-3xl font-bold mb-6 text-blue-700 flex justify-center items-center gap-2">
+      🌦️ WeatherWise
+    </h1>
+
+    <form id="weatherForm" class="mb-6">
+      <input type="text" id="cityInput" placeholder="Enter city name..."
+             class="border rounded-lg p-2 w-full mb-3 focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+      <button type="submit"
+              class="bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white px-4 py-2 rounded-lg w-full font-semibold transition">
+        Get Weather
+      </button>
+    </form>
+
+    <!-- Weather Display Section -->
+    <div id="weatherDisplay" class="hidden transition-all duration-300">
+      <h2 id="cityName" class="text-2xl font-semibold mb-3 text-gray-800"></h2>
+      
+      <img id="weatherImg" src="" alt="Weather Image" class="mx-auto mb-4 w-32 h-32 object-contain">
+
+      <div class="grid grid-cols-2 gap-4 text-gray-700">
+        <div>
+          <p class="font-semibold">🌡️ Temperature:</p>
+          <p id="temp"></p>
+        </div>
+        <div>
+          <p class="font-semibold">💧 Humidity:</p>
+          <p id="humidity"></p>
+        </div>
+        <div class="col-span-2">
+          <p class="font-semibold">☁️ Condition:</p>
+          <p id="condition"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mock Weather Data (Now includes Coimbatore)
+    const weatherData = {
+      Chennai: { temp: 34, humidity: "70%", condition: "Sunny ☀️", image: "https://cdn-icons-png.flaticon.com/512/3222/3222800.png" },
+      Delhi: { temp: 29, humidity: "60%", condition: "Partly Cloudy ⛅", image: "https://cdn-icons-png.flaticon.com/512/1163/1163624.png" },
+      Mumbai: { temp: 31, humidity: "75%", condition: "Humid 🌤️", image: "https://cdn-icons-png.flaticon.com/512/1146/1146869.png" },
+      Shimla: { temp: 18, humidity: "50%", condition: "Cool & Breezy 🌬️", image: "https://cdn-icons-png.flaticon.com/512/642/642102.png" },
+      Bengaluru: { temp: 26, humidity: "65%", condition: "Pleasant 🌦️", image: "https://cdn-icons-png.flaticon.com/512/4150/4150897.png" },
+      Kolkata: { temp: 28, humidity: "80%", condition: "Rainy 🌧️", image: "https://cdn-icons-png.flaticon.com/512/1146/1146860.png" },
+      Coimbatore: { temp: 27, humidity: "68%", condition: "Mild & Windy 🌤️", image: "https://cdn-icons-png.flaticon.com/512/1116/1116453.png" }
+    };
+
+    // Element references
+    const form = document.getElementById("weatherForm");
+    const cityInput = document.getElementById("cityInput");
+    const weatherDisplay = document.getElementById("weatherDisplay");
+    const cityName = document.getElementById("cityName");
+    const tempEl = document.getElementById("temp");
+    const humidityEl = document.getElementById("humidity");
+    const conditionEl = document.getElementById("condition");
+    const bg = document.getElementById("bg");
+    const weatherImg = document.getElementById("weatherImg");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const city = cityInput.value.trim();
+      const data = weatherData[city];
+
+      if (data) {
+        cityName.textContent = city;
+        tempEl.textContent = data.temp + "°C";
+        humidityEl.textContent = data.humidity;
+        conditionEl.textContent = data.condition;
+        weatherImg.src = data.image;
+        weatherDisplay.classList.remove("hidden");
+
+        // Change background color dynamically
+        if (data.temp < 20) {
+          bg.className = "bg-gradient-to-br from-blue-200 to-blue-400 min-h-screen flex flex-col items-center justify-center transition-all duration-500";
+        } else if (data.temp < 30) {
+          bg.className = "bg-gradient-to-br from-yellow-200 to-yellow-400 min-h-screen flex flex-col items-center justify-center transition-all duration-500";
+        } else {
+          bg.className = "bg-gradient-to-br from-orange-300 to-red-400 min-h-screen flex flex-col items-center justify-center transition-all duration-500";
+        }
+      } else {
+        alert("City not found in mock data!");
+      }
+
+      cityInput.value = "";
+    });
+  </script>
+
+</body>
+</html>
